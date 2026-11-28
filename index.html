@@ -12,226 +12,309 @@
 <style>
 :root{
   color-scheme:light;
-  --sky:#86ACF0;--sky-100:#E6EEFD;--sky-200:#C9DAFA;--sky-600:#4F7FD6;
-  --ink:#24243A;--ink-2:#33355A;--ink-deep:#1A1A2B;
-  --cape:#C94F42;--cape-dk:#A73E33;
-  --steel:#7A7D88;--paper:#FFFFFF;--mist:#F3F6FD;
-  --text:#2B2C40;--muted:#5A5E76;
-  --wide:"wdth" 125;--narrow:"wdth" 88;
+  --sky:#86ACF0;--sky-50:#F2F6FE;--sky-100:#E3ECFD;--sky-200:#C6D8FA;--sky-600:#4C7CD4;--sky-800:#2E4F96;
+  --ink:#24243A;--ink-2:#33355A;--ink-deep:#181828;
+  --cape:#C94F42;--cape-dk:#A73E33;--cape-50:#FBECEA;
+  --steel:#7A7D88;--paper:#FFFFFF;
+  --text:#2B2C40;--muted:#585C74;
+  --ease:cubic-bezier(.2,.75,.2,1);
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
 :root[data-theme="dark"]{color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px)}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
 body{margin:0;background:var(--paper);color:var(--text);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-variation-settings:"wdth" 100;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,h2,h3{font-variation-settings:var(--wide);color:var(--ink);margin:0;line-height:1.04;letter-spacing:-.015em}
+h1,h2,h3{font-variation-settings:"wdth" 125;color:var(--ink);margin:0;line-height:1.02;letter-spacing:-.02em}
 p{margin:0 0 1em}
-.wrap{width:min(1220px,100% - 48px);margin-inline:auto}
-:focus-visible{outline:3px solid var(--cape);outline-offset:3px;border-radius:4px}
-.dots{background-image:radial-gradient(rgba(36,36,58,.16) 1.4px,transparent 1.6px);background-size:12px 12px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--cape);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:.6em;font:inherit;font-weight:800;font-variation-settings:"wdth" 110;font-size:1rem;text-decoration:none;color:#fff;background:var(--cape);border:2.5px solid var(--ink);border-radius:999px;padding:.85em 1.6em;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:var(--cape-dk)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:.65em;font:inherit;font-weight:800;font-variation-settings:"wdth" 112;font-size:1.02rem;text-decoration:none;color:#fff;background:var(--cape);border:2.5px solid var(--ink);border-radius:999px;padding:.95em 1.75em;box-shadow:5px 5px 0 var(--ink);cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 66%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:hover::after{transform:translateX(120%)}
 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-.btn svg{width:18px;height:18px;flex:none}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn.ghost{background:#fff;color:var(--ink)}
 
 /* Header */
-.site-head{position:sticky;top:0;z-index:50;background:var(--sky);border-bottom:2.5px solid var(--ink)}
+.site-head{position:sticky;top:0;z-index:50;background:rgba(134,172,240,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:2.5px solid var(--ink);transition:box-shadow .3s}
+.site-head.scrolled{box-shadow:0 6px 0 rgba(36,36,58,.12)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sky)}
-.head-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:66px;height:auto;filter:drop-shadow(2px 2px 0 rgba(36,36,58,.25))}
-.brand b{font-size:1.32rem;font-weight:850;font-variation-settings:"wdth" 112;color:var(--ink);letter-spacing:-.02em;line-height:1}
-.brand small{display:block;font-size:.74rem;font-weight:600;color:var(--ink-2);font-variation-settings:"wdth" 100;letter-spacing:0;margin-top:4px}
-.nav{display:flex;align-items:center;gap:6px}
-.nav a.link{font-weight:650;font-size:.97rem;text-decoration:none;color:var(--ink);padding:.5em .9em;border-radius:999px;transition:background .15s}
-.nav a.link:hover{background:rgba(255,255,255,.55)}
+.brand img{width:70px;filter:drop-shadow(2px 3px 0 rgba(36,36,58,.3));transition:transform .4s var(--ease)}
+.brand:hover img{transform:rotate(-8deg) scale(1.05)}
+.brand b{display:block;font-size:1.36rem;font-weight:880;font-variation-settings:"wdth" 115;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.brand small{display:block;font-size:.76rem;font-weight:600;color:var(--ink-2);margin-top:5px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a.link{position:relative;font-weight:650;font-size:.98rem;text-decoration:none;color:var(--ink);padding:.55em .95em;border-radius:999px;transition:background .2s}
+.nav a.link:hover{background:rgba(255,255,255,.6)}
 .nav a.link[aria-current]{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
-.nav .btn{margin-left:10px;padding:.7em 1.3em;font-size:.93rem}
+.nav .btn{margin-left:12px;padding:.75em 1.35em;font-size:.94rem;box-shadow:4px 4px 0 var(--ink)}
 .menu-btn{display:none;background:#fff;border:2.5px solid var(--ink);border-radius:12px;width:48px;height:44px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-.menu-btn span{display:block;width:20px;height:2.5px;background:var(--ink);margin:4px auto;border-radius:2px}
+.menu-btn span{display:block;width:20px;height:2.5px;background:var(--ink);margin:4px auto;border-radius:2px;transition:transform .25s,opacity .25s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 
-/* Hero */
-.hero{position:relative;background:var(--sky);padding:70px 0 150px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1.6px,transparent 1.8px);background-size:14px 14px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 85% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 60% 70% at 85% 30%,#000 10%,transparent 70%)}
-.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(2.35rem,4.5vw,4.25rem);font-weight:900;line-height:.98;letter-spacing:-.03em}
-.hero h1 .line{display:block}
-.hero h1 .edm{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:0 .18em .06em;box-shadow:5px 5px 0 var(--ink);transform:rotate(-1.5deg);margin-top:.12em}
-.hero .lede{font-size:1.18rem;color:var(--ink-2);max-width:31em;margin:28px 0 34px;font-weight:500}
-.hero-panel{position:relative;transform:rotate(1.8deg)}
-.hero-panel .frame{border:3.5px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:12px 12px 0 var(--ink);aspect-ratio:4/3.3;background:var(--sky-200)}
-.hero-panel .frame img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
-.hero-panel .spray{position:absolute;left:24%;top:-2%;width:70%;height:auto;overflow:visible;pointer-events:none}
-.spray line{stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 1.5px rgba(36,36,58,.7))}
-.spray circle{fill:#fff;stroke:var(--ink);stroke-width:2.5;opacity:0}
-.mascot{position:absolute;left:-58px;bottom:-70px;width:min(250px,42%);transform:rotate(-1.8deg);filter:drop-shadow(6px 6px 0 rgba(36,36,58,.9))}
-.bubbles span{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 22%,rgba(255,255,255,.35) 24% 60%,rgba(255,255,255,.75) 62%);border:2px solid rgba(255,255,255,.9);opacity:.8;animation:float 9s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
-.hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px;display:block}
+/* ============ HERO ============ */
+.hero{position:relative;background:radial-gradient(ellipse 70% 80% at 78% 38%,#A9C5F6 0%,var(--sky) 55%,#779FE8 100%);padding:64px 0 0;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.6) 1.5px,transparent 1.8px);background-size:15px 15px;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 80% 35%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 50% 60% at 80% 35%,#000 0%,transparent 75%)}
+.hero-rings{position:absolute;right:-180px;top:-160px;width:820px;height:820px;z-index:-1;pointer-events:none;opacity:.55}
+.hero-rings circle{fill:none;stroke:#fff;stroke-width:1.5}
+.hero-rings .spin{transform-origin:410px 410px;animation:spin 60s linear infinite}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.08fr;gap:60px;align-items:center;min-height:min(690px,calc(100vh - 160px));padding-bottom:110px}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:7px 16px 7px 8px;font-weight:700;font-size:.92rem;color:var(--ink);box-shadow:3px 3px 0 var(--ink);margin-bottom:26px}
+.pill .dot{width:26px;height:26px;border-radius:50%;background:var(--cape);display:grid;place-items:center}
+.pill .dot svg{width:14px;height:14px}
+.hero h1{font-size:clamp(2.4rem,4.6vw,4.45rem);font-weight:900;line-height:.97;letter-spacing:-.035em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 .w > span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
+.hero h1 .edm{position:relative;display:inline-block;color:#fff;padding:0 .2em .05em;margin-left:-.05em;z-index:0}
+.hero h1 .edm::before{content:"";position:absolute;inset:.06em -.02em -.02em;z-index:-1;background:var(--cape);border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);transform:rotate(-1.6deg) scaleX(0);transform-origin:left;animation:swipe .6s var(--ease) 1s forwards}
+.hero .lede{font-size:1.2rem;color:var(--ink-2);max-width:30em;margin:30px 0 36px;font-weight:500;opacity:0;animation:fade .8s var(--ease) .65s forwards}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;opacity:0;animation:fade .8s var(--ease) .8s forwards}
+.trust-row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:38px;padding-top:26px;border-top:2px dashed rgba(36,36,58,.3);opacity:0;animation:fade .8s var(--ease) 1s forwards}
+.trust-row span{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.93rem;color:var(--ink)}
+.trust-row svg{width:20px;height:20px;flex:none}
+
+.collage{position:relative;padding:30px 10px 40px 60px}
+.shot{position:relative;border:3.5px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:14px 14px 0 var(--ink);aspect-ratio:1200/896;background:var(--sky-200);transform:rotate(2deg);opacity:0;animation:drop 1s cubic-bezier(.2,.8,.2,1.12) .25s forwards}
+.shot img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:settle 2.4s var(--ease) .25s forwards}
+.fog{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.75) 1.3px,transparent 1.6px) 0 0/9px 9px,rgba(228,236,252,.55);-webkit-backdrop-filter:blur(9px) saturate(.5) brightness(1.05);backdrop-filter:blur(9px) saturate(.5) brightness(1.05);clip-path:inset(0 0 0 0);animation:wipe 1.5s cubic-bezier(.65,.05,.3,1) .95s forwards}
+.squeegee{position:absolute;top:-4%;bottom:-4%;left:-30px;width:30px;z-index:2;pointer-events:none;animation:sweep 1.5s cubic-bezier(.65,.05,.3,1) .95s forwards}
+.squeegee::before{content:"";position:absolute;inset:0 9px;background:var(--ink);border-radius:8px;box-shadow:inset -3px 0 0 #4b4d6b}
+.squeegee::after{content:"";position:absolute;left:-2px;right:-2px;top:44%;height:12%;background:var(--steel);border:2.5px solid var(--ink);border-radius:8px}
+.sticker{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;font-weight:850;font-variation-settings:"wdth" 112;line-height:1.1;border:3px solid var(--ink);border-radius:18px;padding:12px 18px 12px 12px;box-shadow:5px 5px 0 var(--ink);opacity:0;animation:pop .6s cubic-bezier(.3,1.6,.5,1) forwards,bob 5s ease-in-out infinite}
+.sticker .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;border:2.5px solid var(--ink)}
+.sticker .ic svg{width:22px;height:22px}
+.st-ins{top:0;right:16%;background:#fff;color:var(--ink);font-size:1rem;transform:rotate(-4deg);animation-delay:2.2s,2.8s}
+.st-ins .ic{background:var(--sky)}
+.st-sat{bottom:8px;right:-10px;background:var(--cape);color:#fff;font-size:1rem;max-width:230px;transform:rotate(3deg);animation-delay:2.4s,3.4s}
+.st-sat .ic{background:#fff}
+.seal{position:absolute;left:-30px;bottom:-26px;width:250px;height:250px;z-index:4;opacity:0;animation:pop .7s cubic-bezier(.3,1.5,.5,1) 1.9s forwards}
+.seal .disc{position:absolute;inset:0;border-radius:50%;background:#fff;border:3.5px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
+.seal svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.seal svg.ring text{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 125;font-weight:850;font-size:15.5px;letter-spacing:2.6px;fill:var(--ink)}
+.seal img{position:absolute;left:50%;top:50%;width:66%;transform:translate(-50%,-52%)}
+.spray{position:absolute;left:178px;bottom:176px;width:330px;height:240px;z-index:3;overflow:visible;pointer-events:none}
+.spray line{stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 1.5px rgba(36,36,58,.8));animation:spray .55s ease-out forwards}
+.spray circle{fill:#fff;stroke:var(--ink);stroke-width:2.5;opacity:0;animation:dotpop .35s ease-out forwards}
+.bubbles span{position:absolute;z-index:1;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 18%,rgba(255,255,255,.25) 22% 62%,rgba(255,255,255,.8) 66%);border:2px solid rgba(255,255,255,.95);animation:rise-b linear infinite;bottom:-60px;opacity:0}
+@keyframes rise-b{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(40px,-760px);opacity:0}}
+
+/* Ticker band */
+.bands{position:relative;height:150px;margin-top:-86px;z-index:5;pointer-events:none;overflow:hidden}
+.band{position:absolute;left:-5%;right:-5%;display:flex;overflow:hidden;border-block:3px solid var(--ink);pointer-events:auto}
+.band.a{top:34px;background:var(--ink);transform:rotate(-2.2deg);z-index:2}
+.band.b{top:46px;background:var(--cape);transform:rotate(1.6deg);z-index:1}
+.track{display:flex;flex:none;gap:0;animation:marquee 38s linear infinite;white-space:nowrap}
+.band.b .track{animation-direction:reverse;animation-duration:46s}
+.track span{display:inline-flex;align-items:center;gap:22px;padding:16px 22px;font-weight:850;font-variation-settings:"wdth" 120;font-size:1.3rem;color:#fff;letter-spacing:-.01em}
+.track svg{width:22px;height:22px;flex:none}
+.band.b .track span{font-size:1.05rem;padding:12px 22px;color:#FFE9E5}
+
+/* Section heading streak */
+.streak{display:block;width:180px;height:22px;margin-top:16px;overflow:visible}
+.streak path{fill:none;stroke:var(--sky);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease) .2s}
+.streak path+path{stroke:var(--cape);stroke-width:4;transition-delay:.45s}
+.in .streak path,.streak.in path{stroke-dashoffset:0}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.wipe-img{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.65,.05,.3,1) .15s}
+.in .wipe-img,.wipe-img.in{clip-path:inset(0 0 0 0)}
 
 /* Intro */
-.intro{position:relative;padding:40px 0 110px}
-.intro-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:start}
-.intro h2{font-size:clamp(2rem,3.6vw,3.2rem);font-weight:880}
-.stamps{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap}
-.stamp{width:168px;height:168px;position:relative}
-.stamp svg{width:100%;height:100%;overflow:visible}
-.stamp:nth-child(1){transform:rotate(-8deg)}
-.stamp:nth-child(2){transform:rotate(7deg)}
+.intro{position:relative;padding:70px 0 120px;overflow:hidden}
+.intro::after{content:"";position:absolute;left:-120px;top:40px;width:420px;height:420px;border-radius:50%;background:radial-gradient(var(--sky-100) 1.8px,transparent 2px) 0 0/14px 14px;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%);z-index:-1}
+.intro-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;align-items:start}
+.intro h2{font-size:clamp(2.1rem,3.8vw,3.4rem);font-weight:900}
+.stamps{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+.stamp{width:172px;height:172px}
+.stamp svg{width:100%;height:100%;overflow:visible;transform:scale(1.6) rotate(-30deg);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.stamp:nth-child(1){transform:rotate(-8deg)}.stamp:nth-child(2){transform:rotate(7deg)}
+.in .stamp svg{transform:none;opacity:1}
+.in .stamp:nth-child(2) svg{transition-delay:.3s}
 .stamp .ring{fill:none;stroke:var(--cape);stroke-width:3}
+.stamp .fill{fill:var(--cape-50)}
 .stamp text{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 125;font-weight:850;fill:var(--cape)}
-.stamp.blue .ring{stroke:var(--sky-600)}.stamp.blue text{fill:var(--sky-600)}
-.intro-copy{font-size:1.1rem;color:var(--muted);padding-top:10px;border-left:3px solid var(--sky);padding-left:34px}
-.intro-copy p:first-child{font-size:1.32rem;color:var(--ink);line-height:1.5;font-weight:500}
+.stamp.blue .ring{stroke:var(--sky-600)}.stamp.blue .fill{fill:var(--sky-50)}.stamp.blue text{fill:var(--sky-600)}
+.stamp .rot{transform-origin:100px 100px;animation:spin 26s linear infinite}
+.intro-copy{font-size:1.1rem;color:var(--muted);padding:6px 0 0 36px;border-left:3px solid var(--sky)}
+.intro-copy p:first-child{font-size:1.36rem;color:var(--ink);line-height:1.5;font-weight:500}
 .intro-copy strong{color:var(--ink);font-weight:800}
 
 /* Services */
-.services{position:relative;background:var(--mist);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);padding:100px 0 110px}
-.services::after{content:"";position:absolute;right:0;top:0;width:38%;height:55%;background-image:radial-gradient(rgba(134,172,240,.55) 2px,transparent 2.2px);background-size:16px 16px;-webkit-mask-image:linear-gradient(225deg,#000,transparent 65%);mask-image:linear-gradient(225deg,#000,transparent 65%);pointer-events:none}
-.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:56px;position:relative;z-index:1}
-.sec-head h2{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:900}
-.sec-head p{color:var(--muted);font-size:1.1rem;max-width:34em;margin:0}
-.svc-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);gap:30px}
-.panel{background:#fff;border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:9px 9px 0 var(--sky)}
-.svc-res{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr}
-.svc-res figure,.svc-com figure,.svc-move figure{margin:0;position:relative;overflow:hidden;background:var(--sky-200)}
-.svc-res figure{border-right:3px solid var(--ink)}
-.svc-res img,.svc-com img,.svc-move img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.panel:hover figure img{transform:scale(1.04)}
-.svc-body{padding:40px 42px}
-.svc-body h3{font-size:1.75rem;font-weight:850;font-variation-settings:"wdth" 115;margin-bottom:12px}
+.services{position:relative;background:var(--sky-50);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);padding:110px 0 120px;overflow:hidden}
+.services::before{content:"";position:absolute;right:-6%;top:-10%;width:46%;height:65%;background-image:radial-gradient(rgba(134,172,240,.6) 2px,transparent 2.3px);background-size:17px 17px;-webkit-mask-image:radial-gradient(ellipse at top right,#000 10%,transparent 65%);mask-image:radial-gradient(ellipse at top right,#000 10%,transparent 65%);pointer-events:none}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:60px;position:relative;z-index:1}
+.sec-head h2{font-size:clamp(2.5rem,5.2vw,4.6rem);font-weight:900}
+.sec-head p{color:var(--muted);font-size:1.12rem;max-width:34em;margin:0}
+.svc-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);gap:32px}
+.panel{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:10px 10px 0 var(--sky);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.panel:hover{transform:translate(-4px,-4px);box-shadow:14px 14px 0 var(--sky)}
+.panel figure{margin:0;position:relative;overflow:hidden;background:var(--sky-200)}
+.panel figure img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.panel:hover figure img{transform:scale(1.06)}
+.panel figure::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-110%);transition:transform 1s var(--ease)}
+.panel:hover figure::after{transform:translateX(110%)}
+.svc-res{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr}
+.svc-res figure{border-right:3px solid var(--ink);min-height:440px}
+.svc-body{padding:44px 46px;position:relative}
+.svc-body h3{font-size:1.85rem;font-weight:880;font-variation-settings:"wdth" 115;margin-bottom:14px}
 .svc-body > p{color:var(--muted)}
-.ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.svc-ic{width:58px;height:58px;border-radius:16px;background:var(--sky-100);border:2.5px solid var(--ink);display:grid;place-items:center;margin-bottom:22px;box-shadow:3px 3px 0 var(--ink)}
+.svc-ic svg{width:30px;height:30px}
+.ticks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px}
 .ticks li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--ink-2)}
 .ticks svg{flex:none;width:24px;height:24px;margin-top:1px}
 .svc-res .ticks{grid-template-columns:1fr 1fr;column-gap:22px}
-.svc-com{grid-column:span 7;display:grid;grid-template-columns:.8fr 1fr}
+.svc-com{grid-column:span 7;display:grid;grid-template-columns:.85fr 1fr}
 .svc-com figure{border-right:3px solid var(--ink)}
-.svc-com img{object-position:50% 30%}
-.svc-move{grid-column:span 5;position:relative;display:flex;flex-direction:column;box-shadow:9px 9px 0 var(--cape)}
-.svc-move figure{flex:1;min-height:300px}
-.svc-move img{object-position:30% 50%}
-.svc-move .cap{position:absolute;left:22px;bottom:22px;right:22px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:18px 22px;box-shadow:5px 5px 0 var(--ink)}
-.svc-move .cap h3{font-size:1.55rem;font-weight:850;font-variation-settings:"wdth" 115}
-.tag{position:absolute;top:18px;left:18px;background:var(--cape);color:#fff;font-weight:800;font-size:.85rem;font-variation-settings:"wdth" 110;padding:.35em .9em;border:2.5px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+.svc-com img{object-position:30% 50%}
+.svc-move{grid-column:span 5;display:flex;flex-direction:column;box-shadow:10px 10px 0 var(--cape)}
+.svc-move:hover{box-shadow:14px 14px 0 var(--cape)}
+.svc-move figure{flex:1;min-height:420px}
+.svc-move img{object-position:55% 50%}
+.svc-move .cap{position:absolute;left:22px;bottom:22px;right:22px;z-index:2;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px 22px;box-shadow:5px 5px 0 var(--ink);display:flex;align-items:center;gap:16px}
+.svc-move .cap h3{font-size:1.5rem;font-weight:880;font-variation-settings:"wdth" 115}
+.svc-move .cap .svc-ic{margin:0;width:50px;height:50px;flex:none;background:var(--cape-50)}
 
 /* Why */
-.why{position:relative;background:var(--ink);color:#DCE3F6;padding:120px 0;overflow:hidden}
-.why::before{content:"";position:absolute;left:-10%;bottom:-30%;width:60%;height:90%;background-image:radial-gradient(rgba(134,172,240,.22) 2px,transparent 2.3px);background-size:18px 18px;-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%)}
-.why-grid{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:84px;align-items:center}
-.why-photo{position:relative;width:100%;max-width:430px}
-.why-photo .frame{border:3.5px solid #fff;border-radius:26px;overflow:hidden;box-shadow:14px 14px 0 var(--sky);aspect-ratio:37/50;transform:rotate(-2deg)}
+.why{position:relative;background:var(--ink);color:#DCE3F6;padding:130px 0;overflow:hidden;isolation:isolate}
+.why::before{content:"";position:absolute;left:-10%;bottom:-30%;width:60%;height:90%;z-index:-1;background-image:radial-gradient(rgba(134,172,240,.25) 2px,transparent 2.3px);background-size:18px 18px;-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%)}
+.why .big{position:absolute;right:-2%;top:40px;z-index:-1;font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(9rem,22vw,20rem);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(134,172,240,.18);letter-spacing:-.05em;pointer-events:none}
+.why-grid{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:90px;align-items:center}
+.why-photo{position:relative;width:100%;max-width:440px}
+.why-photo::before{content:"";position:absolute;inset:0;border:3px dashed rgba(134,172,240,.6);border-radius:28px;transform:rotate(5deg) translate(18px,10px)}
+.why-photo .frame{position:relative;border:3.5px solid #fff;border-radius:28px;overflow:hidden;box-shadow:14px 14px 0 var(--sky);aspect-ratio:3/4;transform:rotate(-2deg)}
 .why-photo img{width:100%;height:100%;object-fit:cover}
-.why-photo .cap{position:absolute;right:-40px;top:38px;background:var(--cape);color:#fff;border:3px solid #fff;border-radius:16px;padding:14px 20px;font-weight:850;font-size:1.25rem;font-variation-settings:"wdth" 118;line-height:1.1;transform:rotate(4deg);box-shadow:5px 5px 0 rgba(0,0,0,.35)}
-.why h2{color:#fff;font-size:clamp(2.2rem,4.2vw,3.7rem);font-weight:900}
-.why-list{list-style:none;padding:0;margin:44px 0 40px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid rgba(134,172,240,.35)}
-.why-list li{display:flex;align-items:center;gap:16px;padding:20px 8px 20px 0;border-bottom:1.5px solid rgba(134,172,240,.35);font-weight:650;font-size:1.06rem;color:#fff}
-.why-list li:nth-child(odd){padding-right:24px}
-.why-list svg{flex:none;width:34px;height:34px}
-.why .quote{font-size:1.35rem;line-height:1.45;color:var(--sky-200);font-style:italic;font-variation-settings:"wdth" 100;max-width:30em;margin:0}
+.why-photo .cap{position:absolute;right:-44px;top:40px;z-index:2;background:var(--cape);color:#fff;border:3px solid #fff;border-radius:18px;padding:14px 20px;font-weight:850;font-size:1.3rem;font-variation-settings:"wdth" 118;line-height:1.1;transform:rotate(4deg);box-shadow:5px 5px 0 rgba(0,0,0,.35);animation:bob 5s ease-in-out infinite}
+.why h2{color:#fff;font-size:clamp(2.3rem,4.3vw,3.8rem);font-weight:900}
+.why .streak path{stroke:var(--sky)}
+.why-list{list-style:none;padding:0;margin:40px 0 40px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.why-list li{display:flex;align-items:center;gap:16px;padding:18px 20px;border:2px solid rgba(134,172,240,.3);border-radius:18px;background:rgba(255,255,255,.03);font-weight:650;font-size:1.04rem;color:#fff;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.why-list li:hover{background:rgba(134,172,240,.12);border-color:var(--sky);transform:translateY(-3px)}
+.why-list svg{flex:none;width:36px;height:36px}
+.why .quote{position:relative;font-size:1.35rem;line-height:1.45;color:var(--sky-200);font-style:italic;max-width:30em;margin:0;padding-left:26px;border-left:4px solid var(--cape)}
 
 /* Areas */
-.areas{padding:120px 0}
-.areas-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
-.areas h2{font-size:clamp(2.1rem,3.9vw,3.4rem);font-weight:900;margin-bottom:28px}
+.areas{padding:130px 0;overflow:hidden}
+.areas-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
+.areas h2{font-size:clamp(2.2rem,4vw,3.5rem);font-weight:900}
+.areas .streak{margin-bottom:28px}
 .areas p{color:var(--muted);font-size:1.1rem;max-width:33em}
-.areas .near{display:inline-block;margin-top:6px;font-weight:700;color:var(--ink);background:var(--sky-100);border:2px dashed var(--sky-600);border-radius:14px;padding:14px 20px;font-size:1.08rem}
-.more{display:inline-flex;gap:.5em;align-items:center;margin-top:28px;font-weight:800;color:var(--cape);text-decoration:none;border-bottom:2.5px solid currentColor;padding-bottom:2px}
+.areas .near{display:flex;gap:14px;align-items:center;margin-top:8px;font-weight:700;color:var(--ink);background:var(--sky-50);border:2.5px dashed var(--sky-600);border-radius:18px;padding:16px 20px;font-size:1.06rem;max-width:33em}
+.areas .near svg{width:34px;height:34px;flex:none}
+.more{display:inline-flex;gap:.5em;align-items:center;margin-top:30px;font-weight:800;color:var(--cape);text-decoration:none;border-bottom:2.5px solid currentColor;padding-bottom:2px}
 .more:hover{color:var(--cape-dk)}
-.radar{position:relative;aspect-ratio:1;max-width:500px;margin-inline:auto;width:100%}
+.radar{position:relative;aspect-ratio:1;max-width:520px;margin-inline:auto;width:100%}
 .radar svg{width:100%;height:100%;overflow:visible}
-.ripple{fill:none;stroke:var(--sky-600);stroke-width:2;transform-origin:250px 250px;animation:ripple 4.5s ease-out infinite;opacity:0}
+.ripple{fill:none;stroke:var(--sky-600);stroke-width:2.5;transform-origin:250px 250px;animation:ripple 4.5s ease-out infinite;opacity:0}
 .ripple:nth-of-type(2){animation-delay:1.5s}.ripple:nth-of-type(3){animation-delay:3s}
-@keyframes ripple{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1);opacity:0}}
+.sweep{transform-origin:250px 250px;animation:spin 7s linear infinite}
+.pin{animation:pinb 2.6s ease-in-out infinite}
 
 /* Process */
-.process{position:relative;background:var(--sky-100);border-top:2.5px solid var(--ink);padding:110px 0 120px;overflow:hidden}
-.process .sec-head{margin-bottom:70px;grid-template-columns:1fr}
-.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
-.hose{position:absolute;left:-4%;right:-4%;top:46%;width:108%;height:180px;transform:translateY(-50%);pointer-events:none;overflow:visible}
+.process{position:relative;background:var(--sky-100);border-top:2.5px solid var(--ink);padding:120px 0 130px;overflow:hidden}
+.process .sec-head{grid-template-columns:1fr;margin-bottom:76px}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.hose{position:absolute;left:-4%;top:46%;width:108%;height:180px;transform:translateY(-50%);pointer-events:none;overflow:visible}
 .hose path{fill:none;stroke-linecap:round}
-.hose .outer{stroke:var(--ink);stroke-width:16}
-.hose .inner{stroke:var(--steel);stroke-width:9}
-.hose .shine{stroke:#B9BCC6;stroke-width:2.5;stroke-dasharray:3 14}
+.hose .outer{stroke:var(--ink);stroke-width:18}
+.hose .inner{stroke:var(--steel);stroke-width:10}
+.hose .water{stroke:#DDE8FF;stroke-width:4;stroke-dasharray:.012 .03;opacity:0;transition:opacity .4s 2.2s;animation:flow 2.4s linear infinite}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.55,.1,.25,1)}
 .in .draw{stroke-dashoffset:0}
-.step{position:relative;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:34px 32px 36px;box-shadow:8px 8px 0 var(--ink)}
-.step:nth-of-type(2){transform:translateY(40px)}
-.step:nth-of-type(3){transform:translateY(-8px)}
-.num{display:block;font-size:6rem;line-height:.8;font-weight:900;font-variation-settings:"wdth" 125;color:var(--sky);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;margin-bottom:22px}
-.step h3{font-size:1.45rem;font-weight:850;font-variation-settings:"wdth" 112;margin-bottom:10px}
+.in .hose .water{opacity:1}
+.step{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:36px 34px 38px;box-shadow:9px 9px 0 var(--ink);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.step:nth-of-type(2){margin-top:44px}
+.step:nth-of-type(3){margin-top:-10px}
+.step:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:12px 12px 0 var(--ink)}
+.num{display:block;font-size:6.2rem;line-height:.8;font-weight:900;font-variation-settings:"wdth" 125;color:var(--sky);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;margin-bottom:24px;transition:color .3s}
+.step:hover .num{color:var(--cape)}
+.step h3{font-size:1.5rem;font-weight:880;font-variation-settings:"wdth" 112;margin-bottom:10px}
 .step p{color:var(--muted);margin:0}
 
 /* Contact */
-.contact{padding:120px 0}
-.contact-head{text-align:center;max-width:720px;margin:0 auto 54px}
-.contact-head h2{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:900;margin-bottom:18px}
+.contact{position:relative;padding:130px 0;overflow:hidden}
+.contact-head{text-align:center;max-width:740px;margin:0 auto 58px}
+.contact-head h2{font-size:clamp(2.5rem,5.2vw,4.6rem);font-weight:900}
+.contact-head .streak{margin:16px auto 22px}
 .contact-head p{color:var(--muted);font-size:1.12rem}
-.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;border:3px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:12px 12px 0 var(--sky)}
-.c-info{position:relative;background:var(--sky);padding:52px 46px;overflow:hidden;border-right:3px solid var(--ink)}
-.c-info h3{font-size:2rem;font-weight:880;margin-bottom:12px}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;border:3px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:14px 14px 0 var(--sky)}
+.c-info{position:relative;background:var(--sky);padding:54px 48px 200px;overflow:hidden;border-right:3px solid var(--ink);isolation:isolate}
+.c-info::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.55) 1.5px,transparent 1.8px);background-size:14px 14px;-webkit-mask-image:linear-gradient(to top,#000,transparent 70%);mask-image:linear-gradient(to top,#000,transparent 70%)}
+.c-info h3{font-size:2.1rem;font-weight:900;margin-bottom:12px}
 .c-info > p{color:var(--ink-2);font-weight:500;max-width:22em}
 .c-rows{list-style:none;padding:0;margin:34px 0;display:grid;gap:14px}
 .c-rows li a,.c-rows li span{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:700;color:var(--ink);font-size:1.08rem}
-.c-rows .ic{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;border:2.5px solid var(--ink);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.c-rows .ic{width:48px;height:48px;flex:none;border-radius:50%;background:#fff;border:2.5px solid var(--ink);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
 .c-rows .ic svg{width:20px;height:20px}
 .social{display:flex;gap:12px}
-.social a{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center;transition:transform .15s,background .15s}
-.social a:hover{transform:translateY(-3px);background:var(--cape)}
+.social a{width:46px;height:46px;border-radius:14px;background:var(--ink);display:grid;place-items:center;transition:transform .2s var(--ease),background .2s}
+.social a:hover{transform:translateY(-4px) rotate(-6deg);background:var(--cape)}
 .social svg{width:19px;height:19px;fill:#fff}
-.c-info > *{position:relative;z-index:1}
-.c-info .mascot-sm{position:absolute;z-index:0;right:-26px;bottom:-30px;width:150px;transform:rotate(-8deg)}
-form.c-form{background:#fff;padding:52px 46px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start}
-.field{display:grid;gap:7px;min-width:0}
+.c-info .mascot-sm{position:absolute;right:26px;bottom:-14px;width:200px;z-index:0;transform:rotate(-6deg);filter:drop-shadow(5px 5px 0 rgba(36,36,58,.85));animation:bob 6s ease-in-out infinite}
+form.c-form{background:#fff;padding:54px 48px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start}
+.field{display:grid;gap:8px;min-width:0}
 .field.full{grid-column:1/-1}
 .field label{font-weight:700;font-size:.95rem;color:var(--ink)}
 .field label i{color:var(--cape);font-style:normal}
-.field input,.field textarea{width:100%;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--mist);border:2.5px solid var(--ink);border-radius:14px;padding:14px 16px;transition:box-shadow .15s,background .15s}
-.field input:focus,.field textarea:focus{outline:none;background:#fff;box-shadow:4px 4px 0 var(--sky)}
-.field textarea{min-height:140px;resize:vertical}
+.field input,.field textarea{width:100%;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--sky-50);border:2.5px solid var(--ink);border-radius:15px;padding:15px 17px;transition:box-shadow .2s,background .2s,transform .2s}
+.field input:focus,.field textarea:focus{outline:none;background:#fff;box-shadow:5px 5px 0 var(--sky);transform:translate(-2px,-2px)}
+.field textarea{min-height:150px;resize:vertical}
 .c-form .btn{justify-self:start;margin-top:8px}
 
 /* Footer */
-.site-foot{background:var(--ink-deep);color:#AEB6D3;padding:70px 0 30px;border-top:3px solid var(--ink)}
+.site-foot{position:relative;background:var(--ink-deep);color:#AEB6D3;padding:80px 0 30px;border-top:3px solid var(--ink);overflow:hidden}
 .foot-top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid rgba(174,182,211,.18)}
 .site-foot .brand b{color:#fff}.site-foot .brand small{color:#AEB6D3}
-.site-foot .brand img{width:84px}
-.foot-nav{display:flex;gap:28px;flex-wrap:wrap}
-.foot-nav a{text-decoration:none;font-weight:600;color:#DCE3F6}
+.site-foot .brand img{width:88px}
+.foot-nav{display:flex;gap:30px;flex-wrap:wrap}
+.foot-nav a{text-decoration:none;font-weight:600;color:#DCE3F6;transition:color .2s}
 .foot-nav a:hover{color:var(--sky)}
-.foot-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;font-size:.92rem}
+.foot-word{display:block;width:100%;height:auto;margin:40px 0 14px;overflow:visible}
+.foot-word text{font-family:"Archivo",sans-serif;font-weight:900;font-size:118px;font-variation-settings:"wdth" 125;fill:none;stroke:rgba(134,172,240,.38);stroke-width:1.6;letter-spacing:-3px}
+.foot-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(174,182,211,.18);font-size:.92rem}
 .foot-bot a{color:#DCE3F6}
 .foot-bot a:hover{color:var(--sky)}
 .credit a{font-weight:700;color:var(--sky);text-decoration:none}
 .credit a:hover{text-decoration:underline}
 
-/* Load sequence */
-.hero h1 .line,.hero .lede,.hero .btn{opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
-.hero h1 .line:nth-child(2){animation-delay:.08s}.hero h1 .line:nth-child(3){animation-delay:.16s}.hero h1 .line:nth-child(4){animation-delay:.24s}
-.hero .lede{animation-delay:.38s}.hero .btn{animation-delay:.48s}
-.hero-panel{opacity:0;animation:drop 1s cubic-bezier(.2,.8,.2,1.15) .2s forwards}
-.mascot{opacity:0;animation:pop .7s cubic-bezier(.3,1.5,.5,1) .9s forwards}
-.spray line{animation:spray .6s ease-out forwards}
-.spray circle{animation:dot .4s ease-out forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-3deg)}to{opacity:1;transform:rotate(1.8deg)}}
-@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:rotate(-1.8deg)}}
+/* Keyframes */
+@keyframes up{to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes swipe{to{transform:rotate(-1.6deg) scaleX(1)}}
+@keyframes drop{from{opacity:0;transform:translateY(-50px) rotate(-4deg)}to{opacity:1;transform:rotate(2deg)}}
+@keyframes settle{to{transform:scale(1)}}
+@keyframes wipe{to{clip-path:inset(0 0 0 100%)}}
+@keyframes sweep{0%{left:-30px;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes pop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @keyframes spray{to{stroke-dashoffset:0}}
-@keyframes dot{to{opacity:1}}
-.stamp svg{transform:scale(1.5);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
-.in .stamp svg{transform:none;opacity:1}
-.in .stamp:nth-child(2) svg{transition-delay:.25s}
+@keyframes dotpop{to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes ripple{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1);opacity:0}}
+@keyframes pinb{0%,100%{transform:translate(250px,250px)}50%{transform:translate(250px,240px)}}
+@keyframes flow{to{stroke-dashoffset:-.42}}
 
 /* Responsive */
-@media (max-width:1060px){
+@media (max-width:1100px){
   .hero-grid,.intro-grid,.why-grid,.areas-grid,.sec-head{grid-template-columns:1fr}
-  .hero-grid{gap:70px}.hero{padding-bottom:140px}
-  .hero-panel{max-width:640px;margin-left:50px}
+  .hero-grid{gap:50px;min-height:0;padding-bottom:150px}
+  .collage{max-width:680px;width:100%;margin-left:auto;margin-right:auto}
   .svc-com,.svc-move{grid-column:1/-1}
   .why-photo{margin-inline:auto}
   .contact-grid{grid-template-columns:1fr}.c-info{border-right:0;border-bottom:3px solid var(--ink)}
@@ -243,38 +326,58 @@ form.c-form{background:#fff;padding:52px 46px;display:grid;grid-template-columns
   .nav.open{display:flex}
   .nav .btn{margin:10px 0 0;justify-content:center}
   .svc-res,.svc-com{grid-template-columns:1fr}
-  .svc-res figure,.svc-com figure{border-right:0;border-bottom:3px solid var(--ink);aspect-ratio:16/10}
+  .svc-res figure,.svc-com figure{border-right:0;border-bottom:3px solid var(--ink);min-height:0;aspect-ratio:4/3}
   .svc-res .ticks{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr;gap:26px}
-  .step:nth-of-type(n){transform:none}
+  .svc-move figure{min-height:360px}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .step:nth-of-type(n){margin-top:0}
   .hose{display:none}
   .why-list{grid-template-columns:1fr}
-  .why-list li:nth-child(odd){padding-right:8px}
   form.c-form{grid-template-columns:1fr}
 }
-@media (max-width:560px){
+@media (max-width:600px){
   body{font-size:16px}
   .wrap{width:calc(100% - 32px)}
-  .head-in{height:74px}.brand img{width:54px}.brand b{font-size:1.1rem}.brand small{display:none}
-  .hero{padding:44px 0 120px}
-  .hero-panel{margin-left:28px}
-  .mascot{left:-40px;bottom:-56px;width:150px}
-  .svc-body,.c-info,form.c-form{padding:30px 24px}
+  .head-in{height:74px}.brand img{width:54px}.brand b{font-size:1.12rem}.brand small{display:none}
+  .hero{padding-top:40px}
+  .collage{padding:22px 0 30px 18px}
+  .seal{width:150px;height:150px;left:-10px;bottom:-40px}
+  .seal svg.ring text{font-size:15px}
+  .spray{left:108px;bottom:68px;width:200px;height:150px}
+  .sticker{font-size:.84rem!important;padding:8px 12px 8px 8px;border-radius:14px}
+  .sticker .ic{width:30px;height:30px;border-radius:9px}.sticker .ic svg{width:17px;height:17px}
+  .st-ins{right:4%}.st-sat{right:-4px;bottom:-6px;max-width:170px}
+  .track span{font-size:1.05rem}
+  .svc-body,.c-info,form.c-form{padding:32px 24px}
+  .c-info{padding-bottom:170px}
+  .c-info .mascot-sm{width:150px}
   .stamp{width:136px;height:136px}
   .intro-copy{padding-left:22px}
-  .why-photo .cap{right:-8px}
+  .why-photo .cap{right:-6px}
   .num{font-size:4.6rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .hero h1 .line,.hero .lede,.hero .btn,.hero-panel,.mascot,.spray circle{opacity:1!important;transform:none}
-  .spray line,.draw{stroke-dashoffset:0!important}
-  .stamp svg{transform:none;opacity:1}
+  .hero h1 .w > span,.shot,.seal,.sticker,.lede,.cta-row,.trust-row,.spray circle,.rv{opacity:1!important;transform:none!important}
+  .hero h1 .edm::before{transform:rotate(-1.6deg)}
+  .fog,.squeegee{display:none}
+  .spray line,.draw,.streak path{stroke-dashoffset:0!important}
+  .stamp svg{transform:none;opacity:1}.wipe-img{clip-path:none}
   .ripple{opacity:.4}
 }
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="drop" viewBox="0 0 34 34"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="streak" viewBox="0 0 180 22"><path pathLength="1" d="M4 14 C 40 4, 80 20, 120 10 S 165 8, 176 12"/><path pathLength="1" d="M30 19 C 60 14, 100 21, 140 16"/></symbol>
+  </defs>
+</svg>
 
 <header class="site-head">
   <div class="wrap head-in">
@@ -295,72 +398,112 @@ form.c-form{background:#fff;padding:52px 46px;display:grid;grid-template-columns
 
 <main>
 <section class="hero">
+  <svg class="hero-rings" viewBox="0 0 820 820" aria-hidden="true">
+    <circle cx="410" cy="410" r="400"/><circle cx="410" cy="410" r="320"/>
+    <g class="spin"><circle cx="410" cy="410" r="240" stroke-dasharray="3 12" stroke-width="3"/><circle cx="410" cy="10" r="9" fill="#fff"/></g>
+  </svg>
   <div class="bubbles" aria-hidden="true">
-    <span style="width:26px;height:26px;left:6%;top:18%"></span>
-    <span style="width:14px;height:14px;left:44%;top:12%;animation-delay:-3s"></span>
-    <span style="width:38px;height:38px;left:50%;bottom:24%;animation-delay:-5s"></span>
-    <span style="width:18px;height:18px;left:93%;top:70%;animation-delay:-2s"></span>
-    <span style="width:22px;height:22px;left:3%;bottom:18%;animation-delay:-6s"></span>
+    <span style="width:24px;height:24px;left:4%;animation-duration:13s;animation-delay:-2s"></span>
+    <span style="width:14px;height:14px;left:22%;animation-duration:10s;animation-delay:-6s"></span>
+    <span style="width:34px;height:34px;left:46%;animation-duration:15s;animation-delay:-9s"></span>
+    <span style="width:18px;height:18px;left:61%;animation-duration:11s;animation-delay:-4s"></span>
+    <span style="width:28px;height:28px;left:88%;animation-duration:14s;animation-delay:-11s"></span>
+    <span style="width:12px;height:12px;left:95%;animation-duration:9s;animation-delay:-1s"></span>
+    <span style="width:20px;height:20px;left:34%;animation-duration:12s;animation-delay:-7s"></span>
   </div>
   <div class="wrap hero-grid">
     <div>
+      <span class="pill"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg></span>Edmonton, Alberta</span>
       <h1>
-        <span class="line">Professional</span>
-        <span class="line">Residential &amp; Commercial</span>
-        <span class="line">Cleaning Services</span>
-        <span class="line">in <span class="edm">Edmonton</span></span>
+        <span class="w"><span>Professional</span></span>
+        <span class="w"><span style="animation-delay:.08s">Residential&nbsp;&amp;</span></span>
+        <span class="w"><span style="animation-delay:.16s">Commercial</span></span>
+        <span class="w"><span style="animation-delay:.24s">Cleaning</span></span>
+        <span class="w"><span style="animation-delay:.32s">Services&nbsp;in</span></span>
+        <span class="w"><span style="animation-delay:.4s"><span class="edm">Edmonton</span></span></span>
       </h1>
       <p class="lede">Reliable, affordable, and detail-oriented cleaning solutions tailored for homes and businesses across Edmonton</p>
-      <a class="btn" href="https://thecleaningkrew.ca/contact/">Get Your Free Quote
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <div class="cta-row">
+        <a class="btn" href="https://thecleaningkrew.ca/contact/">Get Your Free Quote<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="btn ghost" href="https://thecleaningkrew.ca/services/">Our Services</a>
+      </div>
+      <div class="trust-row">
+        <span><svg aria-hidden="true"><use href="#tick"/></svg>Locally owned &amp; operated</span>
+        <span><svg aria-hidden="true"><use href="#tick"/></svg>Fully insured</span>
+        <span><svg aria-hidden="true"><use href="#tick"/></svg>Eco-friendly products available</span>
+      </div>
     </div>
-    <div class="hero-panel">
-      <div class="frame"><img src="images/hero-window-cleaning.jpg" alt="Cleaners working on the glass windows of a tall commercial building" width="1600" height="1067"></div>
-      <svg class="spray" viewBox="0 0 400 300" aria-hidden="true">
-        <line pathLength="1" x1="-62" y1="196" x2="210" y2="70"  style="animation-delay:1.35s"/>
-        <line pathLength="1" x1="-62" y1="196" x2="270" y2="110" style="animation-delay:1.42s"/>
-        <line pathLength="1" x1="-62" y1="196" x2="160" y2="40"  style="animation-delay:1.48s"/>
-        <line pathLength="1" x1="-62" y1="196" x2="320" y2="170" style="animation-delay:1.55s"/>
-        <line pathLength="1" x1="-62" y1="196" x2="240" y2="30"  style="animation-delay:1.6s"/>
-        <circle cx="225" cy="52" r="7" style="animation-delay:1.9s"/>
-        <circle cx="296" cy="96" r="5" style="animation-delay:2s"/>
-        <circle cx="176" cy="18" r="4.5" style="animation-delay:2.05s"/>
-        <circle cx="345" cy="160" r="6" style="animation-delay:2.1s"/>
+
+    <div class="collage">
+      <div class="shot">
+        <img src="images/hero-window-cleaning.jpg" alt="Professional cleaners washing the glass windows of a tall commercial building" width="1200" height="896">
+        <div class="fog" aria-hidden="true"></div>
+        <div class="squeegee" aria-hidden="true"></div>
+      </div>
+      <div class="sticker st-ins"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Fully insured &amp; trained</div>
+      <div class="sticker st-sat"><span class="ic"><svg viewBox="0 0 24 24" fill="#C94F42"><use href="#spark"/></svg></span>100% satisfaction guaranteed</div>
+      <svg class="spray" viewBox="0 0 330 240" aria-hidden="true">
+        <line pathLength="1" x1="0" y1="236" x2="170" y2="40"  style="animation-delay:2.35s"/>
+        <line pathLength="1" x1="0" y1="236" x2="235" y2="80"  style="animation-delay:2.42s"/>
+        <line pathLength="1" x1="0" y1="236" x2="110" y2="14"  style="animation-delay:2.48s"/>
+        <line pathLength="1" x1="0" y1="236" x2="290" y2="140" style="animation-delay:2.55s"/>
+        <line pathLength="1" x1="0" y1="236" x2="210" y2="22"  style="animation-delay:2.6s"/>
+        <circle cx="186" cy="24" r="7" style="animation-delay:2.85s"/>
+        <circle cx="256" cy="66" r="5" style="animation-delay:2.95s"/>
+        <circle cx="124" cy="0" r="4.5" style="animation-delay:3s"/>
+        <circle cx="312" cy="128" r="6" style="animation-delay:3.05s"/>
       </svg>
-      <img class="mascot" src="images/the-cleaning-krew-logo.png" alt="" width="606" height="522">
+      <div class="seal">
+        <div class="disc"></div>
+        <svg class="ring" viewBox="0 0 250 250" aria-hidden="true">
+          <defs><path id="sealpath" d="M125 125 m-101 0 a101 101 0 1 1 202 0 a101 101 0 1 1 -202 0"/></defs>
+          <text><textPath href="#sealpath">LOCALLY OWNED &amp; OPERATED IN EDMONTON ✦ THE CLEANING KREW ✦ </textPath></text>
+        </svg>
+        <img src="images/the-cleaning-krew-logo.png" alt="" width="606" height="522">
+      </div>
     </div>
   </div>
-  <svg class="hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 64 C 120 22, 210 96, 330 60 S 540 12, 660 54 S 880 104, 1010 60 S 1250 10, 1440 50 V110 H0Z" fill="#fff"/>
-    <path d="M0 64 C 120 22, 210 96, 330 60 S 540 12, 660 54 S 880 104, 1010 60 S 1250 10, 1440 50" fill="none" stroke="#24243A" stroke-width="2.5"/>
-  </svg>
 </section>
 
-<section class="intro reveal" id="about">
+<div class="bands" aria-hidden="true">
+  <div class="band b"><div class="track">
+    <span>Kitchen and bathroom sanitization<svg fill="#fff"><use href="#spark"/></svg></span><span>Dusting, vacuuming &amp; mopping<svg fill="#fff"><use href="#spark"/></svg></span><span>Custom cleaning schedules<svg fill="#fff"><use href="#spark"/></svg></span><span>Flexible scheduling options<svg fill="#fff"><use href="#spark"/></svg></span><span>Affordable and transparent pricing<svg fill="#fff"><use href="#spark"/></svg></span>
+    <span>Kitchen and bathroom sanitization<svg fill="#fff"><use href="#spark"/></svg></span><span>Dusting, vacuuming &amp; mopping<svg fill="#fff"><use href="#spark"/></svg></span><span>Custom cleaning schedules<svg fill="#fff"><use href="#spark"/></svg></span><span>Flexible scheduling options<svg fill="#fff"><use href="#spark"/></svg></span><span>Affordable and transparent pricing<svg fill="#fff"><use href="#spark"/></svg></span>
+  </div></div>
+  <div class="band a"><div class="track">
+    <span>Regular house cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Deep cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Move-in &amp; move-out cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Office cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Airbnb &amp; rental property cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Medical &amp; clinic cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Post-construction cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>After-hours cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span>
+    <span>Regular house cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Deep cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Move-in &amp; move-out cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Office cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Airbnb &amp; rental property cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Medical &amp; clinic cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>Post-construction cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span><span>After-hours cleaning<svg fill="#86ACF0"><use href="#spark"/></svg></span>
+  </div></div>
+</div>
+
+<section class="intro" id="about">
   <div class="wrap intro-grid">
-    <div>
+    <div class="rv">
       <h2>Welcome to The Cleaning Krew</h2>
+      <svg class="streak" viewBox="0 0 180 22" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 4, 80 20, 120 10 S 165 8, 176 12"/><path pathLength="1" d="M30 19 C 60 14, 100 21, 140 16"/></svg>
       <div class="stamps">
         <div class="stamp">
           <svg viewBox="0 0 200 200" role="img" aria-label="Affordable">
             <defs><path id="c1" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0"/></defs>
+            <circle class="fill" cx="100" cy="100" r="92"/>
             <circle class="ring" cx="100" cy="100" r="92"/><circle class="ring" cx="100" cy="100" r="50" stroke-dasharray="4 6"/>
-            <text font-size="19" letter-spacing="3"><textPath href="#c1">AFFORDABLE ★ AFFORDABLE ★</textPath></text>
-            <text x="100" y="112" text-anchor="middle" font-size="34">$</text>
+            <g class="rot"><text font-size="19" letter-spacing="3"><textPath href="#c1">AFFORDABLE ★ AFFORDABLE ★</textPath></text></g>
+            <text x="100" y="113" text-anchor="middle" font-size="36">$</text>
           </svg>
         </div>
         <div class="stamp blue">
           <svg viewBox="0 0 200 200" role="img" aria-label="Insured">
             <defs><path id="c2" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0"/></defs>
+            <circle class="fill" cx="100" cy="100" r="92"/>
             <circle class="ring" cx="100" cy="100" r="92"/><circle class="ring" cx="100" cy="100" r="50" stroke-dasharray="4 6"/>
-            <text font-size="19" letter-spacing="4.4"><textPath href="#c2">INSURED ★ INSURED ★ INSURED ★</textPath></text>
-            <path d="M100 76 l20 8 v14 c0 14-9 22-20 27 c-11-5-20-13-20-27 v-14z" fill="none" stroke="#4F7FD6" stroke-width="3.5" stroke-linejoin="round"/>
-            <path d="M91 101 l6 6 l12-13" fill="none" stroke="#4F7FD6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="rot"><text font-size="19" letter-spacing="4.4"><textPath href="#c2">INSURED ★ INSURED ★ INSURED ★</textPath></text></g>
+            <path d="M100 76 l20 8 v14 c0 14-9 22-20 27 c-11-5-20-13-20-27 v-14z" fill="none" stroke="#4C7CD4" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M91 101 l6 6 l12-13" fill="none" stroke="#4C7CD4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
       </div>
     </div>
-    <div class="intro-copy">
+    <div class="intro-copy rv d2">
       <p>At <strong>The Cleaning Krew</strong>, we provide high-quality residential and commercial cleaning services in Edmonton, Alberta. Our mission is simple — to deliver spotless, fresh, and healthy spaces for our clients while maintaining the highest standards of professionalism and reliability.</p>
       <p>Whether you need routine house cleaning, deep cleaning, move-out cleaning, or professional office cleaning, our trained team is ready to exceed your expectations.</p>
       <p>We proudly serve homeowners, property managers, and businesses throughout Edmonton and surrounding areas.</p>
@@ -370,67 +513,74 @@ form.c-form{background:#fff;padding:52px 46px;display:grid;grid-template-columns
 
 <section class="services" id="services">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Our services</h2>
+    <div class="sec-head rv">
+      <div><h2>Our services</h2><svg class="streak" viewBox="0 0 180 22" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 4, 80 20, 120 10 S 165 8, 176 12"/><path pathLength="1" d="M30 19 C 60 14, 100 21, 140 16"/></svg></div>
       <p>The Cleaning Krew provides professional residential and commercial cleaning services in Edmonton, Alberta. Reliable, affordable &amp; fully insured cleaners.</p>
     </div>
 
     <div class="svc-grid">
-      <article class="panel svc-res">
-        <figure><img src="images/residential-cleaning.jpg" alt="Residential Cleaning Services in Edmonton" width="1024" height="538" loading="lazy"></figure>
+      <article class="panel svc-res rv">
+        <figure class="wipe-img"><img src="images/residential-cleaning.jpg" alt="Residential Cleaning Services in Edmonton" width="1200" height="896" loading="lazy"></figure>
         <div class="svc-body">
+          <span class="svc-ic"><svg viewBox="0 0 32 32" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 15L16 5l12 10"/><path d="M7 13v14h18V13"/><path d="M13 27v-8h6v8"/></svg></span>
           <h3>Residential Cleaning Services in Edmonton</h3>
           <p>We help homeowners maintain a clean and comfortable living space with:</p>
           <ul class="ticks">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Airbnb &amp; rental property cleaning</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Regular house cleaning (weekly, bi-weekly, monthly)</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Deep cleaning services</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kitchen and bathroom sanitization</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Dusting, vacuuming &amp; mopping</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Move-in and move-out cleaning</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Airbnb &amp; rental property cleaning</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Regular house cleaning (weekly, bi-weekly, monthly)</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Deep cleaning services</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Kitchen and bathroom sanitization</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Dusting, vacuuming &amp; mopping</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Move-in and move-out cleaning</li>
           </ul>
         </div>
       </article>
 
-      <article class="panel svc-com">
-        <figure><img src="images/commercial-cleaning.jpg" alt="Commercial Cleaning Services in Edmonton" width="370" height="500" loading="lazy"></figure>
+      <article class="panel svc-com rv">
+        <figure class="wipe-img"><img src="images/commercial-cleaning.jpg" alt="Commercial Cleaning Services in Edmonton" width="896" height="1200" loading="lazy"></figure>
         <div class="svc-body">
+          <span class="svc-ic"><svg viewBox="0 0 32 32" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M11 10h3M18 10h3M11 16h3M18 16h3M14 28v-6h4v6"/></svg></span>
           <h3>Commercial Cleaning Services in Edmonton</h3>
           <p>Keep your workplace clean and professional with our reliable commercial cleaning solutions:</p>
           <ul class="ticks">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom cleaning schedules</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Office cleaning</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Retail store cleaning</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Medical &amp; clinic cleaning</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Post-construction cleaning</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>After-hours cleaning services</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Custom cleaning schedules</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Office cleaning</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Retail store cleaning</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Medical &amp; clinic cleaning</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>Post-construction cleaning</li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg>After-hours cleaning services</li>
           </ul>
         </div>
       </article>
 
-      <article class="panel svc-move">
-        <figure><img src="images/move-in-move-out-cleaning.jpg" alt="Move-In &amp; Move-Out Cleaning" width="690" height="330" loading="lazy"></figure>
-        <div class="cap"><h3>Move-In &amp; Move-Out Cleaning</h3></div>
+      <article class="panel svc-move rv d2">
+        <figure class="wipe-img"><img src="images/move-in-move-out-cleaning.jpg" alt="Move-In &amp; Move-Out Cleaning" width="1200" height="896" loading="lazy"></figure>
+        <div class="cap">
+          <span class="svc-ic"><svg viewBox="0 0 32 32" fill="none" stroke="#C94F42" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11l12-6 12 6v14l-12 6-12-6z"/><path d="M4 11l12 6 12-6M16 17v14"/></svg></span>
+          <h3>Move-In &amp; Move-Out Cleaning</h3>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
 <section class="why">
+  <span class="big" aria-hidden="true">100%</span>
   <div class="wrap why-grid">
-    <div class="why-photo">
-      <div class="frame"><img src="images/trusted-cleaners.jpg" alt="A cleaner wiping a glass window" width="370" height="500" loading="lazy"></div>
+    <div class="why-photo rv">
+      <div class="frame wipe-img"><img src="images/trusted-cleaners.jpg" alt="A gloved hand wiping a wet window with a blue microfibre cloth" width="896" height="1200" loading="lazy"></div>
       <div class="cap">Your Trusted<br>Cleaners</div>
     </div>
-    <div>
+    <div class="rv d1">
       <h2>Why choose The Cleaning Krew?</h2>
+      <svg class="streak" viewBox="0 0 180 22" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 4, 80 20, 120 10 S 165 8, 176 12"/><path pathLength="1" d="M30 19 C 60 14, 100 21, 140 16"/></svg>
       <ul class="why-list">
-        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Locally owned &amp; operated in Edmonton</li>
-        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fully insured &amp; trained cleaning professionals</li>
-        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Eco-friendly cleaning products available</li>
-        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Flexible scheduling options</li>
-        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Affordable and transparent pricing</li>
-        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>100% satisfaction guaranteed</li>
+        <li><svg aria-hidden="true"><use href="#drop"/></svg>Locally owned &amp; operated in Edmonton</li>
+        <li><svg aria-hidden="true"><use href="#drop"/></svg>Fully insured &amp; trained cleaning professionals</li>
+        <li><svg aria-hidden="true"><use href="#drop"/></svg>Eco-friendly cleaning products available</li>
+        <li><svg aria-hidden="true"><use href="#drop"/></svg>Flexible scheduling options</li>
+        <li><svg aria-hidden="true"><use href="#drop"/></svg>Affordable and transparent pricing</li>
+        <li><svg aria-hidden="true"><use href="#drop"/></svg>100% satisfaction guaranteed</li>
       </ul>
       <p class="quote">We treat your home or business like our own — with care, respect, and attention to detail.</p>
     </div>
@@ -439,28 +589,38 @@ form.c-form{background:#fff;padding:52px 46px;display:grid;grid-template-columns
 
 <section class="areas">
   <div class="wrap areas-grid">
-    <div>
+    <div class="rv">
       <h2>Serving Edmonton &amp; surrounding areas</h2>
+      <svg class="streak" viewBox="0 0 180 22" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 4, 80 20, 120 10 S 165 8, 176 12"/><path pathLength="1" d="M30 19 C 60 14, 100 21, 140 16"/></svg>
       <p>The Cleaning Krew proudly provides cleaning services throughout Edmonton, Alberta, and nearby communities. No matter the size of your property, we deliver consistent and reliable results.</p>
-      <p class="near">Looking for “cleaning services near me” in Edmonton? We’ve got you covered.</p><br>
-      <a class="more" href="https://thecleaningkrew.ca/services/">View more</a>
+      <p class="near"><svg viewBox="0 0 34 34" fill="none" stroke="#4C7CD4" stroke-width="2.6" stroke-linecap="round"><circle cx="15" cy="15" r="9"/><path d="M22 22l7 7"/></svg>Looking for “cleaning services near me” in Edmonton? We’ve got you covered.</p>
+      <a class="more" href="https://thecleaningkrew.ca/services/">View more<svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
-    <div class="radar" aria-hidden="true">
+    <div class="radar rv d2" aria-hidden="true">
       <svg viewBox="0 0 500 500">
-        <circle cx="250" cy="250" r="240" fill="#E6EEFD" stroke="#24243A" stroke-width="3"/>
+        <defs>
+          <pattern id="hd" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#86ACF0"/></pattern>
+          <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#86ACF0" stop-opacity="0"/><stop offset="1" stop-color="#86ACF0" stop-opacity=".55"/></linearGradient>
+          <clipPath id="rc"><circle cx="250" cy="250" r="238"/></clipPath>
+        </defs>
+        <circle cx="258" cy="258" r="240" fill="#24243A"/>
+        <circle cx="250" cy="250" r="240" fill="#F2F6FE" stroke="#24243A" stroke-width="3"/>
         <circle cx="250" cy="250" r="240" fill="url(#hd)"/>
-        <defs><pattern id="hd" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#86ACF0"/></pattern></defs>
+        <g clip-path="url(#rc)"><path class="sweep" d="M250 250 L250 10 A240 240 0 0 1 458 130 Z" fill="url(#sw)"/></g>
         <circle class="ripple" cx="250" cy="250" r="230"/>
         <circle class="ripple" cx="250" cy="250" r="230"/>
         <circle class="ripple" cx="250" cy="250" r="230"/>
         <circle cx="250" cy="250" r="160" fill="none" stroke="#24243A" stroke-width="2" stroke-dasharray="6 9"/>
         <circle cx="250" cy="250" r="82" fill="none" stroke="#24243A" stroke-width="2" stroke-dasharray="6 9"/>
-        <path d="M30 300 C 140 260, 210 340, 300 290 S 430 230, 480 250" fill="none" stroke="#4F7FD6" stroke-width="10" stroke-linecap="round" opacity=".55"/>
-        <g transform="translate(250 250)">
+        <path d="M14 300 C 140 260, 210 340, 300 290 S 430 230, 490 250" fill="none" stroke="#4C7CD4" stroke-width="12" stroke-linecap="round" opacity=".5" clip-path="url(#rc)"/>
+        <g class="pin">
+          <ellipse cx="0" cy="30" rx="22" ry="6" fill="#24243A" opacity=".2"/>
           <path d="M0-74 c-22 0-38 16-38 37 c0 28 38 63 38 63 s38-35 38-63 c0-21-16-37-38-37z" fill="#C94F42" stroke="#24243A" stroke-width="3.5"/>
           <circle cy="-38" r="14" fill="#fff" stroke="#24243A" stroke-width="3"/>
-          <rect x="-82" y="40" width="164" height="44" rx="22" fill="#fff" stroke="#24243A" stroke-width="3"/>
-          <text y="70" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="850" font-size="22" fill="#24243A" style="font-variation-settings:'wdth' 115">Edmonton</text>
+        </g>
+        <g transform="translate(250 250)">
+          <rect x="-84" y="44" width="168" height="46" rx="23" fill="#fff" stroke="#24243A" stroke-width="3"/>
+          <text y="75" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="850" font-size="22" fill="#24243A" style="font-variation-settings:'wdth' 115">Edmonton</text>
         </g>
       </svg>
     </div>
@@ -469,29 +629,29 @@ form.c-form{background:#fff;padding:52px 46px;display:grid;grid-template-columns
 
 <section class="process" id="process">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Our process</h2>
-    </div>
+    <div class="sec-head rv"><div><h2>Our process</h2><svg class="streak" viewBox="0 0 180 22" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 4, 80 20, 120 10 S 165 8, 176 12"/><path pathLength="1" d="M30 19 C 60 14, 100 21, 140 16"/></svg></div></div>
     <div class="steps">
       <svg class="hose" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
         <path class="outer draw" pathLength="1" d="M0 120 C 150 20, 260 170, 410 90 S 640 10, 800 110 S 1060 160, 1200 60"/>
         <path class="inner draw" pathLength="1" d="M0 120 C 150 20, 260 170, 410 90 S 640 10, 800 110 S 1060 160, 1200 60"/>
+        <path class="water" pathLength="1" d="M0 120 C 150 20, 260 170, 410 90 S 640 10, 800 110 S 1060 160, 1200 60"/>
       </svg>
-      <article class="step"><span class="num">1</span><h3>Request a Free Quote</h3><p>Contact us online or by phone to receive a customized cleaning estimate.</p></article>
-      <article class="step"><span class="num">2</span><h3>Schedule Your Service</h3><p>Choose a time that works best for you — we offer flexible booking options.</p></article>
-      <article class="step"><span class="num">3</span><h3>Enjoy a Spotless Space</h3><p>Our professional cleaning team arrives on time and delivers outstanding results.</p></article>
+      <article class="step rv"><span class="num">1</span><h3>Request a Free Quote</h3><p>Contact us online or by phone to receive a customized cleaning estimate.</p></article>
+      <article class="step rv d1"><span class="num">2</span><h3>Schedule Your Service</h3><p>Choose a time that works best for you — we offer flexible booking options.</p></article>
+      <article class="step rv d2"><span class="num">3</span><h3>Enjoy a Spotless Space</h3><p>Our professional cleaning team arrives on time and delivers outstanding results.</p></article>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="contact-head">
+    <div class="contact-head rv">
       <h2>Contact Us</h2>
+      <svg class="streak" viewBox="0 0 180 22" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 4, 80 20, 120 10 S 165 8, 176 12"/><path pathLength="1" d="M30 19 C 60 14, 100 21, 140 16"/></svg>
       <p>We’d love to hear from you! We’re here to answer your questions, listen to your suggestions, or help with your reservations.</p>
     </div>
-    <div class="contact-grid">
-      <div class="c-info dots-bg">
+    <div class="contact-grid rv">
+      <div class="c-info">
         <h3>Get in touch</h3>
         <p>We’re here to answer your questions and listen to your suggestions.</p>
         <ul class="c-rows">
@@ -510,8 +670,7 @@ form.c-form{background:#fff;padding:52px 46px;display:grid;grid-template-columns
         <div class="field"><label for="f-email">Email <i>*</i></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
         <div class="field full"><label for="f-phone">Phone Number <i>*</i></label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
         <div class="field full"><label for="f-msg">Comment or Message</label><textarea id="f-msg" name="message"></textarea></div>
-        <button class="btn" type="submit">Submit
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <button class="btn" type="submit">Submit<svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </form>
     </div>
   </div>
@@ -532,6 +691,7 @@ form.c-form{background:#fff;padding:52px 46px;display:grid;grid-template-columns
         <a href="https://thecleaningkrew.ca/contact/">Contact Us</a>
       </nav>
     </div>
+    <svg class="foot-word" viewBox="0 0 1000 132" aria-hidden="true"><text x="2" y="104" textLength="996" lengthAdjust="spacingAndGlyphs">The Cleaning Krew</text></svg>
     <div class="foot-bot">
       <span>© 2026 The Cleaning Krew | All Rights Reserved | <a href="https://thecleaningkrew.ca/privacy-terms-of-use-the-cleaning-krew/">Privacy &amp; Terms</a></span>
       <span class="credit">Design by <a href="https://cleaningdigital.ca/" target="_blank" rel="noopener">Cleaning Digital</a>.</span>
@@ -541,12 +701,20 @@ form.c-form{background:#fff;padding:52px 46px;display:grid;grid-template-columns
 
 <script>
 (function(){
-  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav'),head=document.querySelector('.site-head');
   btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
-  var els=document.querySelectorAll('.reveal,.process');
+  window.addEventListener('scroll',function(){head.classList.toggle('scrolled',window.scrollY>10)},{passive:true});
+  var els=document.querySelectorAll('.rv,.process,.wipe-img,.streak');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.3});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e){io.observe(e)});
+  var col=document.querySelector('.collage');
+  if(col&&window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    document.querySelector('.hero').addEventListener('mousemove',function(ev){
+      var r=this.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+      col.style.transform='translate('+(x*-14)+'px,'+(y*-10)+'px)';
+    });
+  }
 })();
 </script>
 </body>
