@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Residential &amp; Commercial Cleaning Services in Edmonton | The Cleaning Krew</title>
+<meta name="description" content="The Cleaning Krew provides professional residential and commercial cleaning services in Edmonton, Alberta. Reliable, affordable &amp; fully insured cleaners.">
+<link rel="icon" href="images/the-cleaning-krew-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --sky:#86ACF0;--sky-100:#E6EEFD;--sky-200:#C9DAFA;--sky-600:#4F7FD6;
+  --ink:#24243A;--ink-2:#33355A;--ink-deep:#1A1A2B;
+  --cape:#C94F42;--cape-dk:#A73E33;
+  --steel:#7A7D88;--paper:#FFFFFF;--mist:#F3F6FD;
+  --text:#2B2C40;--muted:#5A5E76;
+  --wide:"wdth" 125;--narrow:"wdth" 88;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
+:root[data-theme="dark"]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px)}
+body{margin:0;background:var(--paper);color:var(--text);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-variation-settings:"wdth" 100;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-variation-settings:var(--wide);color:var(--ink);margin:0;line-height:1.04;letter-spacing:-.015em}
+p{margin:0 0 1em}
+.wrap{width:min(1220px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--cape);outline-offset:3px;border-radius:4px}
+.dots{background-image:radial-gradient(rgba(36,36,58,.16) 1.4px,transparent 1.6px);background-size:12px 12px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.6em;font:inherit;font-weight:800;font-variation-settings:"wdth" 110;font-size:1rem;text-decoration:none;color:#fff;background:var(--cape);border:2.5px solid var(--ink);border-radius:999px;padding:.85em 1.6em;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:var(--cape-dk)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:50;background:var(--sky);border-bottom:2.5px solid var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sky)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:66px;height:auto;filter:drop-shadow(2px 2px 0 rgba(36,36,58,.25))}
+.brand b{font-size:1.32rem;font-weight:850;font-variation-settings:"wdth" 112;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.brand small{display:block;font-size:.74rem;font-weight:600;color:var(--ink-2);font-variation-settings:"wdth" 100;letter-spacing:0;margin-top:4px}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a.link{font-weight:650;font-size:.97rem;text-decoration:none;color:var(--ink);padding:.5em .9em;border-radius:999px;transition:background .15s}
+.nav a.link:hover{background:rgba(255,255,255,.55)}
+.nav a.link[aria-current]{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.nav .btn{margin-left:10px;padding:.7em 1.3em;font-size:.93rem}
+.menu-btn{display:none;background:#fff;border:2.5px solid var(--ink);border-radius:12px;width:48px;height:44px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.menu-btn span{display:block;width:20px;height:2.5px;background:var(--ink);margin:4px auto;border-radius:2px}
+
+/* Hero */
+.hero{position:relative;background:var(--sky);padding:70px 0 150px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1.6px,transparent 1.8px);background-size:14px 14px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 85% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 60% 70% at 85% 30%,#000 10%,transparent 70%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.35rem,4.5vw,4.25rem);font-weight:900;line-height:.98;letter-spacing:-.03em}
+.hero h1 .line{display:block}
+.hero h1 .edm{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:0 .18em .06em;box-shadow:5px 5px 0 var(--ink);transform:rotate(-1.5deg);margin-top:.12em}
+.hero .lede{font-size:1.18rem;color:var(--ink-2);max-width:31em;margin:28px 0 34px;font-weight:500}
+.hero-panel{position:relative;transform:rotate(1.8deg)}
+.hero-panel .frame{border:3.5px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:12px 12px 0 var(--ink);aspect-ratio:4/3.3;background:var(--sky-200)}
+.hero-panel .frame img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero-panel .spray{position:absolute;left:24%;top:-2%;width:70%;height:auto;overflow:visible;pointer-events:none}
+.spray line{stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 1.5px rgba(36,36,58,.7))}
+.spray circle{fill:#fff;stroke:var(--ink);stroke-width:2.5;opacity:0}
+.mascot{position:absolute;left:-58px;bottom:-70px;width:min(250px,42%);transform:rotate(-1.8deg);filter:drop-shadow(6px 6px 0 rgba(36,36,58,.9))}
+.bubbles span{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 22%,rgba(255,255,255,.35) 24% 60%,rgba(255,255,255,.75) 62%);border:2px solid rgba(255,255,255,.9);opacity:.8;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px;display:block}
+
+/* Intro */
+.intro{position:relative;padding:40px 0 110px}
+.intro-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:start}
+.intro h2{font-size:clamp(2rem,3.6vw,3.2rem);font-weight:880}
+.stamps{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap}
+.stamp{width:168px;height:168px;position:relative}
+.stamp svg{width:100%;height:100%;overflow:visible}
+.stamp:nth-child(1){transform:rotate(-8deg)}
+.stamp:nth-child(2){transform:rotate(7deg)}
+.stamp .ring{fill:none;stroke:var(--cape);stroke-width:3}
+.stamp text{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 125;font-weight:850;fill:var(--cape)}
+.stamp.blue .ring{stroke:var(--sky-600)}.stamp.blue text{fill:var(--sky-600)}
+.intro-copy{font-size:1.1rem;color:var(--muted);padding-top:10px;border-left:3px solid var(--sky);padding-left:34px}
+.intro-copy p:first-child{font-size:1.32rem;color:var(--ink);line-height:1.5;font-weight:500}
+.intro-copy strong{color:var(--ink);font-weight:800}
+
+/* Services */
+.services{position:relative;background:var(--mist);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);padding:100px 0 110px}
+.services::after{content:"";position:absolute;right:0;top:0;width:38%;height:55%;background-image:radial-gradient(rgba(134,172,240,.55) 2px,transparent 2.2px);background-size:16px 16px;-webkit-mask-image:linear-gradient(225deg,#000,transparent 65%);mask-image:linear-gradient(225deg,#000,transparent 65%);pointer-events:none}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:56px;position:relative;z-index:1}
+.sec-head h2{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:900}
+.sec-head p{color:var(--muted);font-size:1.1rem;max-width:34em;margin:0}
+.svc-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);gap:30px}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:9px 9px 0 var(--sky)}
+.svc-res{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr}
+.svc-res figure,.svc-com figure,.svc-move figure{margin:0;position:relative;overflow:hidden;background:var(--sky-200)}
+.svc-res figure{border-right:3px solid var(--ink)}
+.svc-res img,.svc-com img,.svc-move img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.panel:hover figure img{transform:scale(1.04)}
+.svc-body{padding:40px 42px}
+.svc-body h3{font-size:1.75rem;font-weight:850;font-variation-settings:"wdth" 115;margin-bottom:12px}
+.svc-body > p{color:var(--muted)}
+.ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--ink-2)}
+.ticks svg{flex:none;width:24px;height:24px;margin-top:1px}
+.svc-res .ticks{grid-template-columns:1fr 1fr;column-gap:22px}
+.svc-com{grid-column:span 7;display:grid;grid-template-columns:.8fr 1fr}
+.svc-com figure{border-right:3px solid var(--ink)}
+.svc-com img{object-position:50% 30%}
+.svc-move{grid-column:span 5;position:relative;display:flex;flex-direction:column;box-shadow:9px 9px 0 var(--cape)}
+.svc-move figure{flex:1;min-height:300px}
+.svc-move img{object-position:30% 50%}
+.svc-move .cap{position:absolute;left:22px;bottom:22px;right:22px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:18px 22px;box-shadow:5px 5px 0 var(--ink)}
+.svc-move .cap h3{font-size:1.55rem;font-weight:850;font-variation-settings:"wdth" 115}
+.tag{position:absolute;top:18px;left:18px;background:var(--cape);color:#fff;font-weight:800;font-size:.85rem;font-variation-settings:"wdth" 110;padding:.35em .9em;border:2.5px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+
+/* Why */
+.why{position:relative;background:var(--ink);color:#DCE3F6;padding:120px 0;overflow:hidden}
+.why::before{content:"";position:absolute;left:-10%;bottom:-30%;width:60%;height:90%;background-image:radial-gradient(rgba(134,172,240,.22) 2px,transparent 2.3px);background-size:18px 18px;-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%)}
+.why-grid{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:84px;align-items:center}
+.why-photo{position:relative;width:100%;max-width:430px}
+.why-photo .frame{border:3.5px solid #fff;border-radius:26px;overflow:hidden;box-shadow:14px 14px 0 var(--sky);aspect-ratio:37/50;transform:rotate(-2deg)}
+.why-photo img{width:100%;height:100%;object-fit:cover}
+.why-photo .cap{position:absolute;right:-40px;top:38px;background:var(--cape);color:#fff;border:3px solid #fff;border-radius:16px;padding:14px 20px;font-weight:850;font-size:1.25rem;font-variation-settings:"wdth" 118;line-height:1.1;transform:rotate(4deg);box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.why h2{color:#fff;font-size:clamp(2.2rem,4.2vw,3.7rem);font-weight:900}
+.why-list{list-style:none;padding:0;margin:44px 0 40px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid rgba(134,172,240,.35)}
+.why-list li{display:flex;align-items:center;gap:16px;padding:20px 8px 20px 0;border-bottom:1.5px solid rgba(134,172,240,.35);font-weight:650;font-size:1.06rem;color:#fff}
+.why-list li:nth-child(odd){padding-right:24px}
+.why-list svg{flex:none;width:34px;height:34px}
+.why .quote{font-size:1.35rem;line-height:1.45;color:var(--sky-200);font-style:italic;font-variation-settings:"wdth" 100;max-width:30em;margin:0}
+
+/* Areas */
+.areas{padding:120px 0}
+.areas-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+.areas h2{font-size:clamp(2.1rem,3.9vw,3.4rem);font-weight:900;margin-bottom:28px}
+.areas p{color:var(--muted);font-size:1.1rem;max-width:33em}
+.areas .near{display:inline-block;margin-top:6px;font-weight:700;color:var(--ink);background:var(--sky-100);border:2px dashed var(--sky-600);border-radius:14px;padding:14px 20px;font-size:1.08rem}
+.more{display:inline-flex;gap:.5em;align-items:center;margin-top:28px;font-weight:800;color:var(--cape);text-decoration:none;border-bottom:2.5px solid currentColor;padding-bottom:2px}
+.more:hover{color:var(--cape-dk)}
+.radar{position:relative;aspect-ratio:1;max-width:500px;margin-inline:auto;width:100%}
+.radar svg{width:100%;height:100%;overflow:visible}
+.ripple{fill:none;stroke:var(--sky-600);stroke-width:2;transform-origin:250px 250px;animation:ripple 4.5s ease-out infinite;opacity:0}
+.ripple:nth-of-type(2){animation-delay:1.5s}.ripple:nth-of-type(3){animation-delay:3s}
+@keyframes ripple{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1);opacity:0}}
+
+/* Process */
+.process{position:relative;background:var(--sky-100);border-top:2.5px solid var(--ink);padding:110px 0 120px;overflow:hidden}
+.process .sec-head{margin-bottom:70px;grid-template-columns:1fr}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.hose{position:absolute;left:-4%;right:-4%;top:46%;width:108%;height:180px;transform:translateY(-50%);pointer-events:none;overflow:visible}
+.hose path{fill:none;stroke-linecap:round}
+.hose .outer{stroke:var(--ink);stroke-width:16}
+.hose .inner{stroke:var(--steel);stroke-width:9}
+.hose .shine{stroke:#B9BCC6;stroke-width:2.5;stroke-dasharray:3 14}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.55,.1,.25,1)}
+.in .draw{stroke-dashoffset:0}
+.step{position:relative;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:34px 32px 36px;box-shadow:8px 8px 0 var(--ink)}
+.step:nth-of-type(2){transform:translateY(40px)}
+.step:nth-of-type(3){transform:translateY(-8px)}
+.num{display:block;font-size:6rem;line-height:.8;font-weight:900;font-variation-settings:"wdth" 125;color:var(--sky);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;margin-bottom:22px}
+.step h3{font-size:1.45rem;font-weight:850;font-variation-settings:"wdth" 112;margin-bottom:10px}
+.step p{color:var(--muted);margin:0}
+
+/* Contact */
+.contact{padding:120px 0}
+.contact-head{text-align:center;max-width:720px;margin:0 auto 54px}
+.contact-head h2{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:900;margin-bottom:18px}
+.contact-head p{color:var(--muted);font-size:1.12rem}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;border:3px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:12px 12px 0 var(--sky)}
+.c-info{position:relative;background:var(--sky);padding:52px 46px;overflow:hidden;border-right:3px solid var(--ink)}
+.c-info h3{font-size:2rem;font-weight:880;margin-bottom:12px}
+.c-info > p{color:var(--ink-2);font-weight:500;max-width:22em}
+.c-rows{list-style:none;padding:0;margin:34px 0;display:grid;gap:14px}
+.c-rows li a,.c-rows li span{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:700;color:var(--ink);font-size:1.08rem}
+.c-rows .ic{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;border:2.5px solid var(--ink);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.c-rows .ic svg{width:20px;height:20px}
+.social{display:flex;gap:12px}
+.social a{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center;transition:transform .15s,background .15s}
+.social a:hover{transform:translateY(-3px);background:var(--cape)}
+.social svg{width:19px;height:19px;fill:#fff}
+.c-info > *{position:relative;z-index:1}
+.c-info .mascot-sm{position:absolute;z-index:0;right:-26px;bottom:-30px;width:150px;transform:rotate(-8deg)}
+form.c-form{background:#fff;padding:52px 46px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start}
+.field{display:grid;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.95rem;color:var(--ink)}
+.field label i{color:var(--cape);font-style:normal}
+.field input,.field textarea{width:100%;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--mist);border:2.5px solid var(--ink);border-radius:14px;padding:14px 16px;transition:box-shadow .15s,background .15s}
+.field input:focus,.field textarea:focus{outline:none;background:#fff;box-shadow:4px 4px 0 var(--sky)}
+.field textarea{min-height:140px;resize:vertical}
+.c-form .btn{justify-self:start;margin-top:8px}
+
+/* Footer */
+.site-foot{background:var(--ink-deep);color:#AEB6D3;padding:70px 0 30px;border-top:3px solid var(--ink)}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid rgba(174,182,211,.18)}
+.site-foot .brand b{color:#fff}.site-foot .brand small{color:#AEB6D3}
+.site-foot .brand img{width:84px}
+.foot-nav{display:flex;gap:28px;flex-wrap:wrap}
+.foot-nav a{text-decoration:none;font-weight:600;color:#DCE3F6}
+.foot-nav a:hover{color:var(--sky)}
+.foot-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;font-size:.92rem}
+.foot-bot a{color:#DCE3F6}
+.foot-bot a:hover{color:var(--sky)}
+.credit a{font-weight:700;color:var(--sky);text-decoration:none}
+.credit a:hover{text-decoration:underline}
+
+/* Load sequence */
+.hero h1 .line,.hero .lede,.hero .btn{opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .line:nth-child(2){animation-delay:.08s}.hero h1 .line:nth-child(3){animation-delay:.16s}.hero h1 .line:nth-child(4){animation-delay:.24s}
+.hero .lede{animation-delay:.38s}.hero .btn{animation-delay:.48s}
+.hero-panel{opacity:0;animation:drop 1s cubic-bezier(.2,.8,.2,1.15) .2s forwards}
+.mascot{opacity:0;animation:pop .7s cubic-bezier(.3,1.5,.5,1) .9s forwards}
+.spray line{animation:spray .6s ease-out forwards}
+.spray circle{animation:dot .4s ease-out forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-3deg)}to{opacity:1;transform:rotate(1.8deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:rotate(-1.8deg)}}
+@keyframes spray{to{stroke-dashoffset:0}}
+@keyframes dot{to{opacity:1}}
+.stamp svg{transform:scale(1.5);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.in .stamp svg{transform:none;opacity:1}
+.in .stamp:nth-child(2) svg{transition-delay:.25s}
+
+/* Responsive */
+@media (max-width:1060px){
+  .hero-grid,.intro-grid,.why-grid,.areas-grid,.sec-head{grid-template-columns:1fr}
+  .hero-grid{gap:70px}.hero{padding-bottom:140px}
+  .hero-panel{max-width:640px;margin-left:50px}
+  .svc-com,.svc-move{grid-column:1/-1}
+  .why-photo{margin-inline:auto}
+  .contact-grid{grid-template-columns:1fr}.c-info{border-right:0;border-bottom:3px solid var(--ink)}
+  .sec-head{gap:20px}
+}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--sky);border-bottom:2.5px solid var(--ink);padding:14px 24px 22px;gap:4px;display:none}
+  .nav.open{display:flex}
+  .nav .btn{margin:10px 0 0;justify-content:center}
+  .svc-res,.svc-com{grid-template-columns:1fr}
+  .svc-res figure,.svc-com figure{border-right:0;border-bottom:3px solid var(--ink);aspect-ratio:16/10}
+  .svc-res .ticks{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .step:nth-of-type(n){transform:none}
+  .hose{display:none}
+  .why-list{grid-template-columns:1fr}
+  .why-list li:nth-child(odd){padding-right:8px}
+  form.c-form{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .head-in{height:74px}.brand img{width:54px}.brand b{font-size:1.1rem}.brand small{display:none}
+  .hero{padding:44px 0 120px}
+  .hero-panel{margin-left:28px}
+  .mascot{left:-40px;bottom:-56px;width:150px}
+  .svc-body,.c-info,form.c-form{padding:30px 24px}
+  .stamp{width:136px;height:136px}
+  .intro-copy{padding-left:22px}
+  .why-photo .cap{right:-8px}
+  .num{font-size:4.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .line,.hero .lede,.hero .btn,.hero-panel,.mascot,.spray circle{opacity:1!important;transform:none}
+  .spray line,.draw{stroke-dashoffset:0!important}
+  .stamp svg{transform:none;opacity:1}
+  .ripple{opacity:.4}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="https://thecleaningkrew.ca/" aria-label="The Cleaning Krew home">
+      <img src="images/the-cleaning-krew-logo.png" alt="The Cleaning Krew logo" width="606" height="522">
+      <span><b>The Cleaning Krew</b><small>Your Trusted Cleaning Experts in Edmonton</small></span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a class="link" href="https://thecleaningkrew.ca/" aria-current="page">Home</a>
+      <a class="link" href="https://thecleaningkrew.ca/about/">About Us</a>
+      <a class="link" href="https://thecleaningkrew.ca/services/">Our Services</a>
+      <a class="link" href="https://thecleaningkrew.ca/contact/">Contact Us</a>
+      <a class="btn" href="https://thecleaningkrew.ca/contact/">Get Your Free Quote Today!</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="bubbles" aria-hidden="true">
+    <span style="width:26px;height:26px;left:6%;top:18%"></span>
+    <span style="width:14px;height:14px;left:44%;top:12%;animation-delay:-3s"></span>
+    <span style="width:38px;height:38px;left:50%;bottom:24%;animation-delay:-5s"></span>
+    <span style="width:18px;height:18px;left:93%;top:70%;animation-delay:-2s"></span>
+    <span style="width:22px;height:22px;left:3%;bottom:18%;animation-delay:-6s"></span>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>
+        <span class="line">Professional</span>
+        <span class="line">Residential &amp; Commercial</span>
+        <span class="line">Cleaning Services</span>
+        <span class="line">in <span class="edm">Edmonton</span></span>
+      </h1>
+      <p class="lede">Reliable, affordable, and detail-oriented cleaning solutions tailored for homes and businesses across Edmonton</p>
+      <a class="btn" href="https://thecleaningkrew.ca/contact/">Get Your Free Quote
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="hero-panel">
+      <div class="frame"><img src="images/hero-window-cleaning.jpg" alt="Cleaners working on the glass windows of a tall commercial building" width="1600" height="1067"></div>
+      <svg class="spray" viewBox="0 0 400 300" aria-hidden="true">
+        <line pathLength="1" x1="-62" y1="196" x2="210" y2="70"  style="animation-delay:1.35s"/>
+        <line pathLength="1" x1="-62" y1="196" x2="270" y2="110" style="animation-delay:1.42s"/>
+        <line pathLength="1" x1="-62" y1="196" x2="160" y2="40"  style="animation-delay:1.48s"/>
+        <line pathLength="1" x1="-62" y1="196" x2="320" y2="170" style="animation-delay:1.55s"/>
+        <line pathLength="1" x1="-62" y1="196" x2="240" y2="30"  style="animation-delay:1.6s"/>
+        <circle cx="225" cy="52" r="7" style="animation-delay:1.9s"/>
+        <circle cx="296" cy="96" r="5" style="animation-delay:2s"/>
+        <circle cx="176" cy="18" r="4.5" style="animation-delay:2.05s"/>
+        <circle cx="345" cy="160" r="6" style="animation-delay:2.1s"/>
+      </svg>
+      <img class="mascot" src="images/the-cleaning-krew-logo.png" alt="" width="606" height="522">
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 64 C 120 22, 210 96, 330 60 S 540 12, 660 54 S 880 104, 1010 60 S 1250 10, 1440 50 V110 H0Z" fill="#fff"/>
+    <path d="M0 64 C 120 22, 210 96, 330 60 S 540 12, 660 54 S 880 104, 1010 60 S 1250 10, 1440 50" fill="none" stroke="#24243A" stroke-width="2.5"/>
+  </svg>
+</section>
+
+<section class="intro reveal" id="about">
+  <div class="wrap intro-grid">
+    <div>
+      <h2>Welcome to The Cleaning Krew</h2>
+      <div class="stamps">
+        <div class="stamp">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Affordable">
+            <defs><path id="c1" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0"/></defs>
+            <circle class="ring" cx="100" cy="100" r="92"/><circle class="ring" cx="100" cy="100" r="50" stroke-dasharray="4 6"/>
+            <text font-size="19" letter-spacing="3"><textPath href="#c1">AFFORDABLE ★ AFFORDABLE ★</textPath></text>
+            <text x="100" y="112" text-anchor="middle" font-size="34">$</text>
+          </svg>
+        </div>
+        <div class="stamp blue">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Insured">
+            <defs><path id="c2" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0"/></defs>
+            <circle class="ring" cx="100" cy="100" r="92"/><circle class="ring" cx="100" cy="100" r="50" stroke-dasharray="4 6"/>
+            <text font-size="19" letter-spacing="4.4"><textPath href="#c2">INSURED ★ INSURED ★ INSURED ★</textPath></text>
+            <path d="M100 76 l20 8 v14 c0 14-9 22-20 27 c-11-5-20-13-20-27 v-14z" fill="none" stroke="#4F7FD6" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M91 101 l6 6 l12-13" fill="none" stroke="#4F7FD6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="intro-copy">
+      <p>At <strong>The Cleaning Krew</strong>, we provide high-quality residential and commercial cleaning services in Edmonton, Alberta. Our mission is simple — to deliver spotless, fresh, and healthy spaces for our clients while maintaining the highest standards of professionalism and reliability.</p>
+      <p>Whether you need routine house cleaning, deep cleaning, move-out cleaning, or professional office cleaning, our trained team is ready to exceed your expectations.</p>
+      <p>We proudly serve homeowners, property managers, and businesses throughout Edmonton and surrounding areas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Our services</h2>
+      <p>The Cleaning Krew provides professional residential and commercial cleaning services in Edmonton, Alberta. Reliable, affordable &amp; fully insured cleaners.</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="panel svc-res">
+        <figure><img src="images/residential-cleaning.jpg" alt="Residential Cleaning Services in Edmonton" width="1024" height="538" loading="lazy"></figure>
+        <div class="svc-body">
+          <h3>Residential Cleaning Services in Edmonton</h3>
+          <p>We help homeowners maintain a clean and comfortable living space with:</p>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Airbnb &amp; rental property cleaning</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Regular house cleaning (weekly, bi-weekly, monthly)</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Deep cleaning services</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kitchen and bathroom sanitization</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Dusting, vacuuming &amp; mopping</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Move-in and move-out cleaning</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel svc-com">
+        <figure><img src="images/commercial-cleaning.jpg" alt="Commercial Cleaning Services in Edmonton" width="370" height="500" loading="lazy"></figure>
+        <div class="svc-body">
+          <h3>Commercial Cleaning Services in Edmonton</h3>
+          <p>Keep your workplace clean and professional with our reliable commercial cleaning solutions:</p>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom cleaning schedules</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Office cleaning</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Retail store cleaning</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Medical &amp; clinic cleaning</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Post-construction cleaning</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#86ACF0" stroke="#24243A" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>After-hours cleaning services</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel svc-move">
+        <figure><img src="images/move-in-move-out-cleaning.jpg" alt="Move-In &amp; Move-Out Cleaning" width="690" height="330" loading="lazy"></figure>
+        <div class="cap"><h3>Move-In &amp; Move-Out Cleaning</h3></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap why-grid">
+    <div class="why-photo">
+      <div class="frame"><img src="images/trusted-cleaners.jpg" alt="A cleaner wiping a glass window" width="370" height="500" loading="lazy"></div>
+      <div class="cap">Your Trusted<br>Cleaners</div>
+    </div>
+    <div>
+      <h2>Why choose The Cleaning Krew?</h2>
+      <ul class="why-list">
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Locally owned &amp; operated in Edmonton</li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fully insured &amp; trained cleaning professionals</li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Eco-friendly cleaning products available</li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Flexible scheduling options</li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Affordable and transparent pricing</li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c5 7 10 12 10 18a10 10 0 0 1-20 0c0-6 5-11 10-18z" fill="#86ACF0" stroke="#fff" stroke-width="2"/><path d="M12 21l3.5 3.5L22 18" fill="none" stroke="#24243A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>100% satisfaction guaranteed</li>
+      </ul>
+      <p class="quote">We treat your home or business like our own — with care, respect, and attention to detail.</p>
+    </div>
+  </div>
+</section>
+
+<section class="areas">
+  <div class="wrap areas-grid">
+    <div>
+      <h2>Serving Edmonton &amp; surrounding areas</h2>
+      <p>The Cleaning Krew proudly provides cleaning services throughout Edmonton, Alberta, and nearby communities. No matter the size of your property, we deliver consistent and reliable results.</p>
+      <p class="near">Looking for “cleaning services near me” in Edmonton? We’ve got you covered.</p><br>
+      <a class="more" href="https://thecleaningkrew.ca/services/">View more</a>
+    </div>
+    <div class="radar" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <circle cx="250" cy="250" r="240" fill="#E6EEFD" stroke="#24243A" stroke-width="3"/>
+        <circle cx="250" cy="250" r="240" fill="url(#hd)"/>
+        <defs><pattern id="hd" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#86ACF0"/></pattern></defs>
+        <circle class="ripple" cx="250" cy="250" r="230"/>
+        <circle class="ripple" cx="250" cy="250" r="230"/>
+        <circle class="ripple" cx="250" cy="250" r="230"/>
+        <circle cx="250" cy="250" r="160" fill="none" stroke="#24243A" stroke-width="2" stroke-dasharray="6 9"/>
+        <circle cx="250" cy="250" r="82" fill="none" stroke="#24243A" stroke-width="2" stroke-dasharray="6 9"/>
+        <path d="M30 300 C 140 260, 210 340, 300 290 S 430 230, 480 250" fill="none" stroke="#4F7FD6" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+        <g transform="translate(250 250)">
+          <path d="M0-74 c-22 0-38 16-38 37 c0 28 38 63 38 63 s38-35 38-63 c0-21-16-37-38-37z" fill="#C94F42" stroke="#24243A" stroke-width="3.5"/>
+          <circle cy="-38" r="14" fill="#fff" stroke="#24243A" stroke-width="3"/>
+          <rect x="-82" y="40" width="164" height="44" rx="22" fill="#fff" stroke="#24243A" stroke-width="3"/>
+          <text y="70" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="850" font-size="22" fill="#24243A" style="font-variation-settings:'wdth' 115">Edmonton</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Our process</h2>
+    </div>
+    <div class="steps">
+      <svg class="hose" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+        <path class="outer draw" pathLength="1" d="M0 120 C 150 20, 260 170, 410 90 S 640 10, 800 110 S 1060 160, 1200 60"/>
+        <path class="inner draw" pathLength="1" d="M0 120 C 150 20, 260 170, 410 90 S 640 10, 800 110 S 1060 160, 1200 60"/>
+      </svg>
+      <article class="step"><span class="num">1</span><h3>Request a Free Quote</h3><p>Contact us online or by phone to receive a customized cleaning estimate.</p></article>
+      <article class="step"><span class="num">2</span><h3>Schedule Your Service</h3><p>Choose a time that works best for you — we offer flexible booking options.</p></article>
+      <article class="step"><span class="num">3</span><h3>Enjoy a Spotless Space</h3><p>Our professional cleaning team arrives on time and delivers outstanding results.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-head">
+      <h2>Contact Us</h2>
+      <p>We’d love to hear from you! We’re here to answer your questions, listen to your suggestions, or help with your reservations.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="c-info dots-bg">
+        <h3>Get in touch</h3>
+        <p>We’re here to answer your questions and listen to your suggestions.</p>
+        <ul class="c-rows">
+          <li><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.6"/></svg></span>Edmonton</span></li>
+          <li><a href="mailto:info@thecleaningkrew.ca"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#24243A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg></span>info@thecleaningkrew.ca</a></li>
+        </ul>
+        <div class="social">
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17 5.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 2.5c-2.6 0-2.9 0-3.9.1-3.5.2-5.4 2.1-5.5 5.5-.1 1-.1 1.3-.1 3.9s0 2.9.1 3.9c.2 3.4 2.1 5.4 5.5 5.5 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.4-.2 5.4-2.1 5.5-5.5.1-1 .1-1.3.1-3.9s0-2.9-.1-3.9c-.2-3.4-2.1-5.4-5.5-5.5-1-.1-1.3-.1-3.9-.1zm0 1.7c2.5 0 2.8 0 3.8.1 2.5.1 3.7 1.3 3.9 3.9.1 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.6-1.3 3.7-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.7-1.3-3.9-3.9-.1-1-.1-1.3-.1-3.8s0-2.8.1-3.8c.1-2.6 1.3-3.7 3.9-3.9 1-.1 1.3-.1 3.8-.1z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+        </div>
+        <img class="mascot-sm" src="images/the-cleaning-krew-logo.png" alt="" width="606" height="522" loading="lazy">
+      </div>
+      <form class="c-form" action="#" method="post">
+        <div class="field"><label for="f-name">Name <i>*</i></label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
+        <div class="field"><label for="f-email">Email <i>*</i></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field full"><label for="f-phone">Phone Number <i>*</i></label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div class="field full"><label for="f-msg">Comment or Message</label><textarea id="f-msg" name="message"></textarea></div>
+        <button class="btn" type="submit">Submit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="https://thecleaningkrew.ca/">
+        <img src="images/the-cleaning-krew-logo.png" alt="The Cleaning Krew logo" width="606" height="522" loading="lazy">
+        <span><b>The Cleaning Krew</b><small>Residential &amp; Commercial Cleaning Services in Edmonton, AB</small></span>
+      </a>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="https://thecleaningkrew.ca/">Home</a>
+        <a href="https://thecleaningkrew.ca/about/">About Us</a>
+        <a href="https://thecleaningkrew.ca/services/">Our Services</a>
+        <a href="https://thecleaningkrew.ca/contact/">Contact Us</a>
+      </nav>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 The Cleaning Krew | All Rights Reserved | <a href="https://thecleaningkrew.ca/privacy-terms-of-use-the-cleaning-krew/">Privacy &amp; Terms</a></span>
+      <span class="credit">Design by <a href="https://cleaningdigital.ca/" target="_blank" rel="noopener">Cleaning Digital</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  var els=document.querySelectorAll('.reveal,.process');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.3});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
